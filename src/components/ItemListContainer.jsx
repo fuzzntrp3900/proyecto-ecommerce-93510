@@ -1,22 +1,41 @@
+import { useEffect, useState } from 'react';
 import ItemList from './ItemList';
 import './ItemListContainer.css'
+import { getProducts } from '../mocks/products';
 
 export default function ItemListContainer(props) {
-    /* APLICAMOS EL DESTRUCTURING OBJECT */
+    /* aplicamos object destructuring */
     const {greeting}= props;
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+    useEffect(() => {
+    getProducts()
+      .then((data) => {
+        setProducts(data);
+      })
+      .catch((err) => {
+        setError(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
   return (
-    <div className="item-list-container d-flex flex-column align-items-center">
-        <div className="container text-center py-5 px-3">
-             <h1 className='title'>{greeting}</h1>
+   <div className="item-list-container d-flex flex-column align-items-center">
+      <div className="container text-center py-5 px-3">
+        <h1 className="title">{greeting}</h1>
         <p className="brand-description">
-            En <strong>HCS (Helix Carriers & Sleeves)</strong>, diseñamos maletas, carteras y estuches urbanos de alta calidad. Inspirados en diseño funcional, seleccionando cuero premium y aplicando costuras reforzadas de alta resistencia para garantizar que tu objetos personales soporten el ritmo de la ciudad. 
-        Con <strong>Helix</strong>, tus pertenencias viajan seguras a donde sea que vayas.
+          En <strong>HCS (Helix Carriers & Sleeves)</strong>, diseñamos maletas,
+          carteras y estuches urbanos de alta calidad. Inspirados en diseño
+          funcional, seleccionando cuero premium y aplicando costuras reforzadas
+          de alta resistencia para garantizar que tu objetos personales soporten
+          el ritmo de la ciudad. Con <strong>Helix</strong>, tus pertenencias
+          viajan seguras a donde sea que vayas.
         </p>
-  
-          
-        </div>
-         {/* Envoltura de Bootstrap para centrar las tarjetas hijas */}
-       <ItemList />
+      </div>
+      
+      <ItemList products={products} loading={loading} error={error} />
     </div>
   )
 }
