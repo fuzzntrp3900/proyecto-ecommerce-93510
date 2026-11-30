@@ -12,13 +12,18 @@
 - **ItemListContainer:** es el contenedor principal que almacena el titulo de la app y proximamente el listado de productos.
 - **ItemList:** componente que se encarga de la logica para cargar el listado de productos mock. Se utilizaron los estados loading, products, error.
 - **Item:** componente tipo card que muestra nombre, imagen y precio de producto.
+- **ItemDetailContainer:** contenedor encargado de gestionar la vista de detalle de un producto individual mediante el hook `useProduct`, manejando los estados `data`, `loading` y `error`.
+- **ItemDetail:** componente de presentación que muestra la información completa del producto elegido (galería de imágenes, descripción, precio, stock y contador).
 ## ⚙️ Arquitectura y Lógica de Datos:
 
 Para simular la petición a una base de datos o API externa, los datos se obtienen de forma asíncrona desde `src/mocks/products.js`:
 
-- **Promesas (`Promise`):** Envuelven la obtención del catálogo (`getProducts`) y de un producto individual (`getProductById`), resolviendo los datos (`resolve`).
-- **Tiempo de espera (`setTimeout`):** Se aplica un retraso simulado de **2 segundos (2000 ms)** antes de responder. Durante este lapso, el estado `loading` permanece activo para mostrar indicadores de carga en pantalla.
+**1.Promesas (`Promise`):**
+- `getProducts`   Facilita obtener el catálogo de productos. Se aplica un retraso simulado de **2 segundos (2000 ms)** antes de responder.
+- `getProductById` Filtra un product obteniendo  los datos (`resolve`) o capturando un error con reject.
 
+**2-Hooks Personalizados:** 
+- `useProduct`: recibe como parámetro el `id` del producto, ejecuta la petición asíncrona y administra los estados `data`, `loading` y `error` para entregar la información lista al contenedor.
 ## 🚀 Configuracion/Ejecución:
 
 1. clonar el repositorio:
