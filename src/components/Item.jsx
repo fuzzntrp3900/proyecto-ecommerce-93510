@@ -1,11 +1,10 @@
+import { Link } from "react-router-dom";
 import "./Item.css";
 
 function Item(props) {
   const { name, price, img } = props.product;
 
-  const addToCart = () => {
-    alert(`Agregando ${name} al carrito`);
-  };
+  
   return (
     <div className="col">
       <div className="item card h-100 d-flex flex-column">
@@ -14,9 +13,10 @@ function Item(props) {
           <img className="img-fluid" src={img} alt={name} />
           <div className="d-flex flex-column  gap-2 mt-auto">
             <span className="price">precio:${price}</span>
-            <button className="btn btn-add-to-cart" onClick={addToCart}>
-              Agregar
-            </button>
+            {/* cambio boton agregar por un Link para navegar al detalle del producto */}
+            <Link className="btn btn-add-to-cart" to={`/item/${props.product.id}`}>
+              Ver Detalle
+            </Link>
           </div>
         </div>
       </div>
