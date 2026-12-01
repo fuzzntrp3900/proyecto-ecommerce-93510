@@ -4,7 +4,7 @@ const ItemCount = (props) => {
   /* props de stock */
    const {stock} = props;
   /* estado para valor del contador */
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(0);
   /* funciones de incremento y decremento */
   const onIncrement =()=>{
      if (quantity < stock) {
@@ -12,14 +12,14 @@ const ItemCount = (props) => {
     }
   }
   const onDecrement =()=>{
-     if (quantity > 1) {
+     if (quantity > 0) {
       setQuantity((prevState) => prevState - 1);
     }
   }
   /* estructura del contador */
   return (
     <>
-      <button className="quantity-item-button" onClick={onDecrement} disabled={quantity <= 1}>
+      <button className="quantity-item-button" onClick={onDecrement} disabled={quantity < 1}>
         -
       </button>
       <p className="quantity-input-count" >{quantity}</p>
