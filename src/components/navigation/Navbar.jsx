@@ -1,5 +1,5 @@
 import './Navbar.css'
-import tiendaLogo from '../assets/logo_tienda.png'
+import tiendaLogo from '../../assets/logo_tienda.png'
 import CartWidget from './CartWidget'
 import { NavLink } from 'react-router-dom'
 export default function Navbar() {
