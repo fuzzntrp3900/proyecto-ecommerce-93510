@@ -31,7 +31,7 @@ La aplicación utiliza `react-router-dom` para gestionar la navegación entre vi
 
 ### Rutas definidas (`App.jsx`)
 * **`/`**: Muestra el catálogo completo de productos con el saludo inicial (`ItemListContainer`).
-* **`/category/:cat`**: Filtra y renderiza los productos según la categoría seleccionada (`ItemListContainer2`).
+* **`/category/:cat`**: Filtra y renderiza los productos según la categoría seleccionada (`ItemListContainer`).
 * **`/item/:id`**: Muestra el detalle de un producto específico (`ItemDetailContainer`).
 * **`*`**: Ruta comodín (*catch-all*) que renderiza la vista `Error` (404) cuando el usuario ingresa a una URL inexistente.
 
@@ -50,7 +50,7 @@ La aplicación utiliza `react-router-dom` para gestionar la navegación entre vi
 
 1. clonar el repositorio:
 ```bash
-git clone https://github.com/fuzzntrp3900/proyecto-ecommerce-93510/tree/feature/navigation
+git clone https://github.com/fuzzntrp3900/proyecto-ecommerce-93510.git
 ```
 
 2. instalar las dependencias:

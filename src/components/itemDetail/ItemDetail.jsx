@@ -12,15 +12,16 @@ const ItemDetail = (props) => {
         <div className="single-product-thumbnails">
           {product.thumbnails.map((image, index) => (
             <img
-              src={image}
-              alt={product.title}
+            key={image.id}
+              src={image.url}
+              alt={product.name}
               className={selectedImage === index ? "selected-image" : ""}
               onClick={() => setSelectedImage(index)}
             />
           ))}
         </div>
         <img
-          src={product.thumbnails[selectedImage]}
+          src={product.thumbnails[selectedImage]?.url|| product.img}
           alt={product.title}
           className="single-product-display"
         />
