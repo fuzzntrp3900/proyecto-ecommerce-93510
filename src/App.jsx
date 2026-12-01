@@ -6,6 +6,7 @@ import ItemListContainer from './components/ItemListContainer'
 import Navbar from './components/navigation/Navbar'
 import Error from './components/Error'
 import Footer from './Footer'
+import { CartProvider } from './context/CartContext'
 
 function App() {
 
@@ -14,7 +15,9 @@ function App() {
     <div className="App min-vh-100 d-flex flex-column">
      {/* Contenedor de rutas */}
       <BrowserRouter>
-      {/* Barra de navegación */}
+      {/* el proveedor del contexto envuelve los componentes que necesitan acceder al estado del carrito */}
+      <CartProvider>
+        {/* Barra de navegación */}
         <Navbar/>
         {/* agrupador de rutas */}
         <Layout>
@@ -28,6 +31,8 @@ function App() {
         </Layout>
         {/* Pie de página */}
         <Footer />
+      </CartProvider>
+      
       </BrowserRouter>
     </div>
   )
