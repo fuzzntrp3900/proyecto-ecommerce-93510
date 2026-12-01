@@ -150,3 +150,13 @@ export const getProductById = (productId) => {
     }, 2000);
   });
 };
+
+/* función para filtrar productos por categoría */
+export const getByCategory = (category) => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const filteredProducts = products.filter((prod) => prod.category === category);
+      resolve(filteredProducts);
+    }, 2000);
+  });
+};
