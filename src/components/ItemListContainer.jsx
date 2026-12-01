@@ -19,7 +19,7 @@ export default function ItemListContainer(props) {
         .finally(() => setLoading(false));
     }, [category]); // dependencia para volver a ejecutar el efecto cuando cambie la categoría
   return (
-   <div className="item-list-container d-flex flex-column align-items-center min-vh-100">
+   <div className="item-list-container w-100 pb-5 d-flex flex-column align-items-center ">
       <div className="container text-center py-5 px-3">
         <h1 className="title">{category ? `Explorando categoría: ${category}` : greeting}</h1>
         <p className="brand-description">

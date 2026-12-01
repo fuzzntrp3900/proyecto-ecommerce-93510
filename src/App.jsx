@@ -5,6 +5,7 @@ import ItemDetailContainer from './components/itemDetail/ItemDetailContainer'
 import ItemListContainer from './components/ItemListContainer'
 import Navbar from './components/navigation/Navbar'
 import Error from './components/Error'
+import Footer from './Footer'
 
 function App() {
 
@@ -25,6 +26,8 @@ function App() {
             <Route path="*" element={<Error/>} />
           </Routes>
         </Layout>
+        {/* Pie de página */}
+        <Footer />
       </BrowserRouter>
     </div>
   )
