@@ -1,10 +1,13 @@
 import './ItemDetailContainer.css';
 import { useProduct } from '../../hooks/useProduct';
 import ItemDetail from './ItemDetail';
+import { useParams } from 'react-router-dom';
 
 const ItemDetailContainer = () => {
+  /* accedemos al id del producto con el hook useParams */
+    const {id} = useParams();
     /* implementacion stock personalizado para filtrar producto por id */
-    const {data, loading, error} = useProduct("02");
+    const {data, loading, error} = useProduct(id);
   return (
     <div className="item-detail-container">
       {loading && <p>Cargando producto...</p>}
