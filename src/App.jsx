@@ -4,6 +4,7 @@ import Layout from './components/common/Layout'
 import ItemDetailContainer from './components/itemDetail/ItemDetailContainer'
 import ItemListContainer from './components/ItemListContainer'
 import Navbar from './components/navigation/Navbar'
+import Error from './components/Error'
 
 function App() {
 
@@ -20,6 +21,8 @@ function App() {
             <Route path="/" element={<ItemListContainer greeting="¡Bienvenidos a nuestra tienda!" />} />
             <Route path="/category/:cat" element={<ItemListContainer />} />
             <Route path="/item/:id" element={<ItemDetailContainer />} />
+            {/* ruta para manejar errores 404 */}
+            <Route path="*" element={<Error/>} />
           </Routes>
         </Layout>
       </BrowserRouter>
