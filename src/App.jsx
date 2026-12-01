@@ -3,7 +3,7 @@ import './App.css'
 import Layout from './components/common/Layout'
 import ItemDetailContainer from './components/itemDetail/ItemDetailContainer'
 import ItemListContainer from './components/ItemListContainer'
-import Navbar from './components/Navbar'
+import Navbar from './components/navigation/Navbar'
 
 function App() {
 
