@@ -5,6 +5,7 @@
 
 - 🎨[Bootstrap5](https://getbootstrap.com/)
 - 📦 **[React Icons](https://react-icons.github.io/react-icons/)** 
+- 🔀 **[React Router DOM](https://reactrouter.com)** - Manejo de rutas dinámicas y navegación SPA.
 ## 🎛️ Componentes:
 
 - **Navbar:** contiene el brand de la tienda, las categorias y el carrito con el contador de items.
@@ -24,11 +25,32 @@ Para simular la petición a una base de datos o API externa, los datos se obtien
 
 **2-Hooks Personalizados:** 
 - `useProduct`: recibe como parámetro el `id` del producto, ejecuta la petición asíncrona y administra los estados `data`, `loading` y `error` para entregar la información lista al contenedor.
+## 🔀 Navegación y Enrutamiento (`react-router-dom`)
+
+La aplicación utiliza `react-router-dom` para gestionar la navegación entre vistas sin recargar la página (SPA), manteniendo persistentes la barra de navegación (`Navbar`) y la estructura principal (`Layout`).
+
+### Rutas definidas (`App.jsx`)
+* **`/`**: Muestra el catálogo completo de productos con el saludo inicial (`ItemListContainer`).
+* **`/category/:cat`**: Filtra y renderiza los productos según la categoría seleccionada (`ItemListContainer2`).
+* **`/item/:id`**: Muestra el detalle de un producto específico (`ItemDetailContainer`).
+* **`*`**: Ruta comodín (*catch-all*) que renderiza la vista `Error` (404) cuando el usuario ingresa a una URL inexistente.
+
+### Navegación desde el `Navbar`
+* Se utiliza el componente `<NavLink>` para redirigir al usuario hacia el inicio (`/`) desde el logotipo de la tienda y hacia cada una de las categorías disponibles:
+  * `/category/bolsos`
+  * `/category/carteras`
+  * `/category/viaje`
+  * `/category/fundas`
+  * `/category/accesorios`
+
+### Rutas dinámicas con `useParams`
+* En los componentes contenedores, se emplea el hook `useParams()` para capturar los parámetros variables de la URL (`:cat` para categorías e `:id` para productos).
+* En `ItemListContainer`, el parámetro capturado (`category`) permite detectar dinámicamente si el usuario está navegando dentro de una categoría específica para filtrar los productos mediante `getByCategory(category)` y actualizar el encabezado de la vista.
 ## 🚀 Configuracion/Ejecución:
 
 1. clonar el repositorio:
 ```bash
-git clone https://github.com/fuzzntrp3900/proyecto-ecommerce-93510.git
+git clone https://github.com/fuzzntrp3900/proyecto-ecommerce-93510/tree/feature/navigation
 ```
 
 2. instalar las dependencias:
