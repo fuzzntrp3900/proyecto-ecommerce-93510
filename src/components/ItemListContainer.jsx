@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import ItemList from './ItemList';
 import './ItemListContainer.css'
-import { getProducts } from '../mocks/products';
+import { getByCategory, getProducts } from '../mocks/products';
+import { useParams } from 'react-router-dom';
 
 export default function ItemListContainer(props) {
     /* aplicamos object destructuring */
@@ -9,18 +10,14 @@ export default function ItemListContainer(props) {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+    const {cat : category} = useParams(); // hook para obtener el parámetro de la categoría
     useEffect(() => {
-    getProducts()
-      .then((data) => {
-        setProducts(data);
-      })
-      .catch((err) => {
-        setError(true);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+      /* con ayuda del ternario se traen todos los productos o por categoria */
+      (category ? getByCategory(category) : getProducts())
+        .then((data) => setProducts(data))
+        .catch(() => setError(true))
+        .finally(() => setLoading(false));
+    }, [category]); // dependencia para volver a ejecutar el efecto cuando cambie la categoría
   return (
    <div className="item-list-container d-flex flex-column align-items-center">
       <div className="container text-center py-5 px-3">
