@@ -1,10 +1,30 @@
-import { createContext } from "react";
+import { createContext, useState } from "react";
 
 /* context global del carrito */
 const CartContext = createContext();
 
 /* componente proveedor del contexto */
 const CartProvider = ({children}) => {
+    const [cart, setCart] = useState([]);
+    /* funcion para agregar productos al carrito */
+    const addItem = (product) => {
+        //si el producto ya está en el carrito, actualizamos la cantidad
+        if(isInCart(product.id)){
+            setCart((prevCart) => prevCart.map((p) => p.id === product.id ? {...p, quantity: p.quantity + product.quantity} : p));
+            return;
+        }
+        //si el producto no está en el carrito, lo agregamos
+        setCart((prevCart) => [...prevCart, product]);
+    };
+    /* valida si el producto ya está en el carrito */
+    const isInCart = (productId) => {
+        return cart.some((product) => product.id === productId);
+    }
+    return (
+        <CartContext.Provider value={{cart, addItem}}>
+            {children}
+        </CartContext.Provider>
+    )
 }   
 
 export {CartContext, CartProvider};
