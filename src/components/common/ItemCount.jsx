@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './ItemCount.css';
 const ItemCount = (props) => {
   /* props de stock */
-   const {stock} = props;
+   const {stock, addToCart} = props;
   /* estado para valor del contador */
   const [quantity, setQuantity] = useState(0);
   /* funciones de incremento y decremento */
@@ -16,6 +16,11 @@ const ItemCount = (props) => {
       setQuantity((prevState) => prevState - 1);
     }
   }
+  /* al agregar al carrito, reseteamos el contador */
+  const handleAddToCart = () => {
+    addToCart(quantity);
+    setQuantity(0);
+  }
   /* estructura del contador */
   return (
     <div className="d-flex flex-column justify-content-center w-100  quantity-input">
@@ -27,7 +32,8 @@ const ItemCount = (props) => {
       <button className="quantity-item-button" disabled={quantity >= stock} onClick={onIncrement}> + </button>
       </div>
       <div className="d-flex justify-content-left mt-3">
-              <button className="search-button add-cart">Add to Cart</button>
+              <button className="search-button add-cart" disabled={stock === 0 || quantity === 0}
+        onClick={handleAddToCart}>Add to Cart</button>
       </div>
     </div>
   );

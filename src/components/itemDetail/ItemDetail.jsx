@@ -9,6 +9,13 @@ const ItemDetail = (props) => {
   const [selectedImage, setSelectedImage] = useState(0);
   /* consumimos el contexto del carrito */
   const {addItem} = useContext(CartContext);
+  /* funcion para agregar al carrito */
+  const addToCart = (count) => {
+        const newProduct = {...product, quantity: count};
+        /* agregamos el producto al carrito */
+        addItem(newProduct);
+        
+    };
   return (
     <section className="align-center single-product">
       <div className="align-center">
@@ -57,7 +64,7 @@ const ItemDetail = (props) => {
             <h2 className="quantity-title">Quantity:</h2>
             <div className="d-flex align-items-center justify-content-center w-100  quantity-input">
                 {/* contador unidades */}
-              <ItemCount stock={product.stock} addToCart={addItem} />
+              <ItemCount stock={product.stock} addToCart={addToCart} />
             </div>
           </div>
         </div>
