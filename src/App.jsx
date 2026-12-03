@@ -5,8 +5,9 @@ import ItemDetailContainer from './components/itemDetail/ItemDetailContainer'
 import ItemListContainer from './components/ItemListContainer'
 import Navbar from './components/navigation/Navbar'
 import Error from './components/Error'
-import Footer from './Footer'
+import Footer from './components/footer/Footer'
 import { CartProvider } from './context/CartContext'
+import Cart from './components/cart/Cart'
 
 function App() {
 
@@ -27,6 +28,7 @@ function App() {
             <Route path="/item/:id" element={<ItemDetailContainer />} />
             {/* ruta para manejar errores 404 */}
             <Route path="*" element={<Error/>} />
+            <Route path="/cart" element={<Cart/>} />
           </Routes>
         </Layout>
         {/* Pie de página */}
