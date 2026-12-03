@@ -18,13 +18,18 @@ const ItemCount = (props) => {
   }
   /* estructura del contador */
   return (
-    <>
-      <button className="quantity-item-button" onClick={onDecrement} disabled={quantity < 1}>
+    <div className="d-flex flex-column justify-content-center w-100  quantity-input">
+      <div className="d-flex justify-content-left align-items-center">
+         <button className="quantity-item-button" onClick={onDecrement} disabled={quantity < 1}>
         -
       </button>
       <p className="quantity-input-count" >{quantity}</p>
       <button className="quantity-item-button" disabled={quantity >= stock} onClick={onIncrement}> + </button>
-    </>
+      </div>
+      <div className="d-flex justify-content-left mt-3">
+              <button className="search-button add-cart">Add to Cart</button>
+      </div>
+    </div>
   );
 }
 

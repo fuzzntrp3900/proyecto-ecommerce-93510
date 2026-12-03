@@ -1,11 +1,14 @@
-import  { useState } from "react";
+import  { useContext, useState } from "react";
 import "./ItemDetail.css";
 import ItemCount from "../common/ItemCount";
+import { CartContext } from "../../context/CartContext";
 const ItemDetail = (props) => {
     /*destructuring de props */
   const { product } = props;
   /*estado para listado de imagenes */
   const [selectedImage, setSelectedImage] = useState(0);
+  /* consumimos el contexto del carrito */
+  const {addItem} = useContext(CartContext);
   return (
     <section className="align-center single-product">
       <div className="align-center">
@@ -54,10 +57,7 @@ const ItemDetail = (props) => {
             <h2 className="quantity-title">Quantity:</h2>
             <div className="d-flex align-items-center justify-content-center w-100  quantity-input">
                 {/* contador unidades */}
-              <ItemCount stock={product.stock} />
-            </div>
-            <div className="d-flex justify-content-center mt-3">
-              <button className="search-button add-cart">Add to Cart</button>
+              <ItemCount stock={product.stock} addToCart={addItem} />
             </div>
           </div>
         </div>
