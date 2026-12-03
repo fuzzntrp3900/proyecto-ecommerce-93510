@@ -20,8 +20,14 @@ const CartProvider = ({children}) => {
     const isInCart = (productId) => {
         return cart.some((product) => product.id === productId);
     }
+     /* funcion para obtener la cantidad total de productos en el carrito */
+    const totalQuantity = () =>{
+        const quantity = cart.reduce((total, productCart) => total + productCart.quantity, 0);
+        return quantity;
+    }
     return (
-        <CartContext.Provider value={{cart, addItem}}>
+        <CartContext.Provider value={{cart, addItem, totalQuantity}}>
+            
             {children}
         </CartContext.Provider>
     )
