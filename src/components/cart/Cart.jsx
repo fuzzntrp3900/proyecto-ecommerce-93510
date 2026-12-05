@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
 import './Cart.css';
 function Cart() {
-    const {cart} = useContext(CartContext);
+    const {cart, removeItem} = useContext(CartContext);
     return (
       <div className="Cart container mt-4">
         <h1>Carrito de Compras</h1>
@@ -46,7 +46,9 @@ function Cart() {
 
                 {/* opción de eliminar fila */}
                 <td>
-                 <span className="btn btn-danger">Eliminar</span>
+                 <span className="btn btn-danger" onClick={() => removeItem(product.id)}>
+                    Eliminar
+                  </span>
                 </td>
               </tr>
             ))}
