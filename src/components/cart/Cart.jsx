@@ -13,6 +13,9 @@ function Cart() {
       </div>
     )
   }
+   const totalPrice = () => {
+    return cart.reduce((total, product) => total + product.price * product.quantity, 0);
+  };
     return (
       <div className="Cart container mt-4">
         <h1>Carrito de Compras</h1>
@@ -63,8 +66,18 @@ function Cart() {
               </tr>
             ))}
           </tbody>
+          <tfoot>
+          <tr>
+            <td colSpan="5" className='cart-total-label'>
+              Total a pagar:
+            </td>
+            <td colSpan="2" className='cart-total-value'>
+              ${totalPrice().toLocaleString("es-CO")}
+            </td>
+          </tr>
+        </tfoot>
         </table>
-        <div style={{ marginTop: "15px" }}>
+        <div className="d-flex justify-content-between mt-4">
         <button className="btn btn-danger" onClick={clear}>
           Vaciar todo el carrito
         </button>

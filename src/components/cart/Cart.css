@@ -2,8 +2,20 @@
   text-align: center;
   margin-bottom: 25px;
 }
+.Cart table {
+  border: 1px solid #dee2e6;
+}
 .Cart table td img {
   width: 100px;
   height: 100px;
   object-fit: cover;
+}
+
+.cart-total-label {
+  text-align: right;
+  font-weight: bold;
+}
+
+.cart-total-value {
+  font-weight: bold;
 }
