@@ -27,13 +27,18 @@ const CartProvider = ({children}) => {
         const quantity = cart.reduce((total, productCart) => total + productCart.quantity, 0);
         return quantity;
     }
+    /* funcion para vaciar el carrito por completo */
+    const clear = () => {
+        setCart([]);
+    }
     /* elimina un carrito por id */
     const removeItem = (itemId) => {
         setCart((prevCart) => prevCart.filter((product) => product.id !== itemId));
         
     }
     return (
-        <CartContext.Provider value={{cart, addItem, totalQuantity, removeItem}}>
+        <CartContext.Provider value={{cart, addItem, totalQuantity, removeItem, clear
+        }}>
             
             {children}
         </CartContext.Provider>

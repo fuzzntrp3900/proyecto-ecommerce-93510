@@ -1,8 +1,18 @@
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
 import './Cart.css';
+import { Link } from 'react-router-dom';
 function Cart() {
-    const {cart, removeItem} = useContext(CartContext);
+    const {cart, removeItem, clear} = useContext(CartContext);
+    /* validamos si el carrito se encuentra vacio */
+    if( cart.length === 0 ){
+    return (
+      <div>
+        <h2>No hay productos en el carrito 😢</h2>
+        <Link to='/'>Volver al inicio</Link>
+      </div>
+    )
+  }
     return (
       <div className="Cart container mt-4">
         <h1>Carrito de Compras</h1>
@@ -54,6 +64,11 @@ function Cart() {
             ))}
           </tbody>
         </table>
+        <div style={{ marginTop: "15px" }}>
+        <button className="btn btn-danger" onClick={clear}>
+          Vaciar todo el carrito
+        </button>
+      </div>
       </div>
     );
 }
