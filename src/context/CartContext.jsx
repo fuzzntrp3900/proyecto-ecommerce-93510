@@ -1,11 +1,13 @@
 import { createContext, useState } from "react";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 /* context global del carrito */
 const CartContext = createContext();
 
 /* componente proveedor del contexto */
 const CartProvider = ({children}) => {
-    const [cart, setCart] = useState([]);
+    /* estado del carrito de compras */
+    const [cart, setCart] = useLocalStorage("cart", []);
     /* funcion para agregar productos al carrito */
     const addItem = (product) => {
         //si el producto ya está en el carrito, actualizamos la cantidad
