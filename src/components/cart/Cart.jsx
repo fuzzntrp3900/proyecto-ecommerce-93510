@@ -77,11 +77,15 @@ function Cart() {
           </tr>
         </tfoot>
         </table>
-        <div className="d-flex justify-content-between mt-4">
-        <button className="btn btn-danger" onClick={clear}>
-          Vaciar todo el carrito
-        </button>
-      </div>
+       {/* Botones de acción en Bootstrap 5 */}
+            <div className="d-flex justify-content-between mt-3">
+                <button className="btn btn-danger" onClick={clear}>
+                    Vaciar carrito
+                </button>
+                <Link className="btn btn-success" to="/checkout">
+                    Terminar compra
+                </Link>
+            </div>
       </div>
     );
 }
