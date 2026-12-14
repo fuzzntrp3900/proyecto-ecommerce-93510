@@ -14,6 +14,7 @@ function App() {
 
   return (
     <div className="App min-vh-100 d-flex flex-column">
+      <AuthProvider>
      {/* Contenedor de rutas */}
       <BrowserRouter>
       {/* el proveedor del contexto envuelve los componentes que necesitan acceder al estado del carrito */}
@@ -36,6 +37,7 @@ function App() {
       </CartProvider>
       
       </BrowserRouter>
+      </AuthProvider>
     </div>
   )
 }
