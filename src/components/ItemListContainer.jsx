@@ -3,6 +3,8 @@ import ItemList from './ItemList';
 import './ItemListContainer.css'
 import { getByCategory, getProducts } from '../mocks/products';
 import { useParams } from 'react-router-dom';
+import { collection, getDocs, query, where } from 'firebase/firestore';
+import { db } from '../service/firebase';
 
 export default function ItemListContainer(props) {
     /* aplicamos object destructuring */
@@ -11,13 +13,26 @@ export default function ItemListContainer(props) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
     const {cat : category} = useParams(); // hook para obtener el parámetro de la categoría
-    useEffect(() => {
-      /* con ayuda del ternario se traen todos los productos o por categoria */
-      (category ? getByCategory(category) : getProducts())
-        .then((data) => setProducts(data))
-        .catch(() => setError(true))
-        .finally(() => setLoading(false));
-    }, [category]); // dependencia para volver a ejecutar el efecto cuando cambie la categoría
+   /*FIREBASE */
+  /* el filtro de categorias se puede hacer con query y con where */
+  useEffect(()=>{
+    //1-se accede al documento items
+    const prodCollQuery = category  ? query(collection(db, "items"), where("category", "==", category)) : collection(db, "items");
+  //2-se piden los datos
+    getDocs(prodCollQuery)
+    //3-validacion
+    .then((res)=> {
+      const list = res.docs.map((doc)=>{
+        return {
+          id:doc.id,
+          ...doc.data()
+        }
+      })
+      setProducts(list);//agrega al estado los datos
+    })
+    .catch((error)=>console.log(error))
+    .finally(()=>setLoading(false))
+  },[category])
   return (
    <div className="item-list-container w-100 pb-5 d-flex flex-column align-items-center ">
       <div className="container text-center py-5 px-3">
