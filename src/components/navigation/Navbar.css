@@ -20,3 +20,37 @@
     width: auto;
     object-fit: contain;
 }
+
+.user-dropdown-btn {
+  color: rgba(255, 255, 255, 0.85);
+  background-color: transparent;
+  padding: 0.35rem 0.65rem;
+  border-radius: 50rem; /* Efecto píldora suave */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Efecto hover, focus y cuando el menú está abierto (.show) */
+.user-dropdown-btn:hover,
+.user-dropdown-btn:focus,
+.user-dropdown-btn.show {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Flecha del dropdown en blanco */
+.user-dropdown-btn::after {
+  color: rgba(255, 255, 255, 0.75);
+  margin-left: 0.25rem;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+  flex-shrink: 0; /* Evita que el círculo se aplaste si el correo es muy largo */
+}
+
+.user-email {
+  max-width: 160px;
+  font-size: 0.9rem;
+}

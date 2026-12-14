@@ -11,6 +11,8 @@ import Cart from './components/cart/Cart'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/checkout/ProtectedRoute'
 import Checkout from './components/checkout/Checkout'
+import Login from './components/auth/Login'
+import Register from './components/auth/Register'
 
 function App() {
 
@@ -34,6 +36,8 @@ function App() {
             <Route path="*" element={<Error/>} />
             <Route path="/cart" element={<Cart/>} />
              <Route path='/checkout' element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+             <Route path='/login' element={<Login/>}/>
+            <Route path='/register' element={<Register/>}/>
           </Routes>
         </Layout>
         {/* Pie de página */}
