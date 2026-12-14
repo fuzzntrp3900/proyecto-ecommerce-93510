@@ -8,6 +8,9 @@ import Error from './components/Error'
 import Footer from './components/footer/Footer'
 import { CartProvider } from './context/CartContext'
 import Cart from './components/cart/Cart'
+import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute from './components/checkout/ProtectedRoute'
+import Checkout from './components/checkout/Checkout'
 
 function App() {
 
@@ -30,6 +33,7 @@ function App() {
             {/* ruta para manejar errores 404 */}
             <Route path="*" element={<Error/>} />
             <Route path="/cart" element={<Cart/>} />
+             <Route path='/checkout' element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
           </Routes>
         </Layout>
         {/* Pie de página */}
