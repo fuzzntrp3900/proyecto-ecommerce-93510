@@ -11,7 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
-
+# se pone el .env para que no se publique en el repo github
+.env
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
